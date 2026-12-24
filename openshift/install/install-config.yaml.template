@@ -1,0 +1,31 @@
+# Episode E09 · copy to a work dir, fill the two secrets, never commit the filled file
+apiVersion: v1
+baseDomain: orvane.internal
+metadata:
+  name: sno
+controlPlane:
+  name: master
+  replicas: 1
+  architecture: amd64
+compute:
+  - name: worker
+    replicas: 0
+    architecture: amd64
+networking:
+  networkType: OVNKubernetes
+  machineNetwork:
+    - cidr: 192.168.163.0/24
+  clusterNetwork:
+    - cidr: 10.128.0.0/14
+      hostPrefix: 23
+  serviceNetwork:
+    - 172.30.0.0/16
+platform:
+  none: {}
+pullSecret: '<PULL_SECRET_FROM_console.redhat.com>'
+sshKey: '<CONTENT_OF_~/.ssh/id_ed25519.pub>'
+additionalTrustBundlePolicy: Always
+additionalTrustBundle: |
+  -----BEGIN CERTIFICATE-----
+  <IdM CA certificate: /etc/ipa/ca.crt>
+  -----END CERTIFICATE-----

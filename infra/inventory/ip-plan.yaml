@@ -1,0 +1,27 @@
+# KEYSTONE lab IP plan (single source of truth for scripts and Ansible)
+network:
+  name: VMnet8
+  cidr: 192.168.163.0/24
+  gateway: 192.168.163.2
+  dns_forwarder: 192.168.163.2
+  dhcp_range: 192.168.163.128-192.168.163.254   # left to VMware, never used for statics
+domain: orvane.internal
+realm: ORVANE.INTERNAL
+cluster:
+  name: sno
+  api: api.sno.orvane.internal
+  api_int: api-int.sno.orvane.internal
+  apps_wildcard: "*.apps.sno.orvane.internal"
+  node_ip: 192.168.163.30
+  cluster_network: 10.128.0.0/14
+  host_prefix: 23
+  service_network: 172.30.0.0/16
+hosts:
+  - {name: bastion,      ip: 192.168.163.20, os: rhel10,      vcpu: 2,  ram_gb: 2,  disk_gb: [60]}
+  - {name: idm,          ip: 192.168.163.21, os: rhel10,      vcpu: 2,  ram_gb: 3,  disk_gb: [40]}
+  - {name: vault,        ip: 192.168.163.22, os: rhel10,      vcpu: 1,  ram_gb: 1,  disk_gb: [20]}
+  - {name: git,          ip: 192.168.163.23, os: rhel10,      vcpu: 2,  ram_gb: 2,  disk_gb: [40]}
+  - {name: registry,     ip: 192.168.163.24, os: ubuntu2404,  vcpu: 2,  ram_gb: 4,  disk_gb: [120]}
+  - {name: s3,           ip: 192.168.163.25, os: rhel10,      vcpu: 2,  ram_gb: 2,  disk_gb: [150]}
+  - {name: backup,       ip: 192.168.163.26, os: rhel10,      vcpu: 2,  ram_gb: 2,  disk_gb: [200]}
+  - {name: master-0.sno, ip: 192.168.163.30, os: rhcos10,     vcpu: 12, ram_gb: 36, disk_gb: [150, 150]}

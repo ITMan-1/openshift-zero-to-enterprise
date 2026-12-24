@@ -1,0 +1,10 @@
+.cv{width:1400px;padding:34px 40px 28px}
+.hdr{position:relative;margin-bottom:18px}
+.flow{display:flex;align-items:stretch}
+.st{flex:1;border-radius:14px}
+.st .num{font:800 26px/1 G;color:#ee0000;letter-spacing:-.03em}
+.st h4{margin-top:6px}
+.st ul{list-style:none;margin-top:8px}.st li{font:500 10.5px/1.45 M;color:#3f3f46;padding:3px 0;border-top:1px dashed #ececef}
+.st li:first-child{border-top:0}
+.st .done{margin-top:9px;font:600 10px/1.35 G;color:#c40000;background:#fff1f1;border:1px solid #fecaca;border-radius:8px;padding:6px 8px}
+.st.hl{border-color:#ee0000;box-shadow:0 18px 40px -26px rgba(238,0,0,.55)}

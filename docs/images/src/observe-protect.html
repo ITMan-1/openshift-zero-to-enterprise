@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="common.css"><style>
+.two{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pan{border-radius:16px;padding:14px}
+.pan>h3{font:800 15px/1.2 G;margin-bottom:10px}
+.flow .st h4{font-size:12px}
+.tbl{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tbl div{border:1px solid #e4e4e7;background:#fff;border-radius:9px;padding:6px 8px;font:500 10px/1.35 G;color:#555}
+.tbl b{display:block;font:700 10px/1.2 M;color:#c40000}
+</style></head><body><div class="cv">
+<div class="hdr"><div class="eb">Observe and protect · chapters 14 and 15</div><div class="t">See problems before customers do, and prove you can come back<small>Metrics, logs and audit trail on the platform; backups on a separate vault the cluster cannot delete; etcd backed up apart from namespaces.</small></div></div>
+<div class="two">
+<div class="box pan"><h3>Observe</h3>
+<div class="flow"><div class="box st"><span class="where">Prometheus</span><h4>Metrics</h4><ul><li>platform + UWM</li><li>ServiceMonitors</li></ul></div><div class="cn">→</div>
+<div class="box st"><span class="where">Rules</span><h4>SLO alerts</h4><ul><li>99.5 % · p95 300 ms</li><li>burn rate 1 h / 6 h</li></ul></div><div class="cn">→</div>
+<div class="box st hl"><span class="where d">Alertmanager</span><h4>Routing</h4><ul><li>critical → Slack + mail</li><li>warning → Slack</li></ul></div></div>
+<div class="flow" style="margin-top:10px"><div class="box st"><span class="where">Vector</span><h4>Collect</h4><ul><li>app · infra · audit</li></ul></div><div class="cn">→</div>
+<div class="box st"><span class="where">LokiStack</span><h4>Store</h4><ul><li>bucket loki on s3 .25</li><li>audit 30 days</li></ul></div><div class="cn">→</div>
+<div class="box st"><span class="where">Console</span><h4>Explore</h4><ul><li>logs per namespace</li><li>Kiali · dashboards</li></ul></div></div>
+</div>
+<div class="box pan" style="border-color:#151515"><h3>Protect</h3>
+<div class="flow"><div class="box st"><span class="where">OADP</span><h4>Namespaces</h4><ul><li>prod hourly · others daily</li><li>CSI snapshot + Kopia</li></ul></div><div class="cn">→</div>
+<div class="box st hl"><span class="where d">backup .26</span><h4>Vault</h4><ul><li>buckets velero · etcd</li><li>write, no delete</li></ul></div><div class="cn">→</div>
+<div class="box st"><span class="where n">laptop disk</span><h4>Offline copy</h4><ul><li>weekly export</li><li>3-2-1 pattern</li></ul></div></div>
+<div class="tbl">
+<div><b>etcd</b>cluster-backup.sh daily → bastion → vault</div>
+<div><b>RPO / RTO</b>app 1 h / 2 h · cluster 24 h / 4 h</div>
+<div><b>Drill 1</b>delete orvane-prod → OADP restore</div>
+<div><b>Drill 2</b>lose etcd → cluster-restore.sh</div>
+</div></div>
+</div></div></body></html>

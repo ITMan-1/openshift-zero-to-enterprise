@@ -1,0 +1,14 @@
+# never commit cluster credentials or install state
+pull-secret*
+*.pull-secret
+auth/
+kubeconfig*
+.openshift_install*
+*.iso
+*-filled.yaml
+install-config.yaml
+agent-config.yaml
+*.pem
+*.key
+.env
+.DS_Store

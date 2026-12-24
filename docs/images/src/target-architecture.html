@@ -1,0 +1,129 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.cv{width:1400px;height:985px;padding:0}
+.hdr{position:absolute;left:40px;top:18px}
+.abs{position:absolute}
+.ppl{left:40px;top:118px;width:840px;height:92px;display:flex;gap:10px;align-items:center;padding:12px 14px}
+.per{flex:1;border:1px dashed #e4e4e7;border-radius:10px;padding:8px 9px;background:#fcfcfc}
+.per b{display:block;font:700 11.5px/1.2 G}.per span{font:500 10px/1.35 G;color:#555}
+.net{left:920px;top:118px;width:440px;height:92px;padding:12px 14px}
+.vm{width:250px;padding:10px 12px;border-radius:14px}
+.vm h4{font:700 13px/1.2 G;display:flex;justify-content:space-between;align-items:baseline}
+.vm h4 .ip{font-size:10.5px}
+.vm .os{font:600 9.5px/1 M;color:#71717a;margin:3px 0 6px}
+.pill{display:inline-block;font:600 9.5px/1 M;padding:4px 5px;border-radius:6px;background:#f4f4f5;border:1px solid #e9e9ec;margin:2px 2px 0 0;color:#27272a}
+.pill.r{background:#fff1f1;border-color:#fecaca;color:#b00000}
+.pill.d{background:#151515;border-color:#151515;color:#fff}
+.zl{position:absolute;font:600 9.5px/1 M;letter-spacing:.14em;text-transform:uppercase;color:#a1a1aa}
+.ocp{left:360px;top:236px;width:680px;height:612px;border:2px solid #ee0000;border-radius:20px;background:#fff;box-shadow:0 30px 60px -40px rgba(238,0,0,.55);padding:16px 18px}
+.ocp .top{display:flex;justify-content:space-between;align-items:flex-start}
+.ocp h3{font:800 17px/1.2 G;letter-spacing:-.01em}.ocp h3 small{display:block;font:500 11px/1.4 G;color:#555;margin-top:2px}
+.sec{margin-top:11px;border:1px dashed #e4e4e7;border-radius:12px;padding:9px 10px;background:#fcfcfc}
+.sec>b{display:block;font:700 9.5px/1 M;letter-spacing:.12em;text-transform:uppercase;color:#71717a;margin-bottom:7px}
+.g{display:grid;gap:7px}
+.op{border:1px solid #e4e4e7;background:#fff;border-radius:9px;padding:7px 8px}
+.op h5{font:700 11px/1.2 G}.op p{font:500 9.5px/1.3 G;color:#666;margin-top:2px}
+.op.r{border-color:#fecaca;background:#fff7f7}
+.ns{border:1px solid #e4e4e7;border-radius:10px;background:#fff;padding:8px}
+.ns h5{font:700 11px/1.2 M;color:#c40000}
+.chain{display:flex;align-items:center;gap:4px;margin-top:6px;flex-wrap:wrap}
+.chain span{font:600 9.5px/1 M;padding:5px 6px;border-radius:6px;background:#151515;color:#fff}
+.chain i{font-style:normal;color:#ee0000;font-weight:700}
+.leg{left:40px;top:872px;width:1320px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px 10px}
+.leg div{display:flex;gap:6px;align-items:center;font:500 10.5px/1.25 G;color:#3f3f46}
+.leg .b{flex:0 0 20px}
+svg{position:absolute;left:0;top:0}
+.bs{position:absolute;display:flex;gap:3px}
+</style></head><body><div class="cv">
+<div class="hdr"><div class="eb">Project KEYSTONE · Orvane Bank · target architecture</div><div class="t">OpenShift 5 enterprise platform on one laptop: build · automate · deploy · observe · protect<small>Lab network 192.168.163.0/24 (VMware NAT) · domain orvane.internal · cluster sno · numbered flows explained below and in chapter 7.3</small></div></div>
+
+<div class="box abs ppl"><span class="k g" style="position:absolute;top:-10px;left:12px;margin:0">People</span>
+<div class="per"><b>Squads</b><span>dev-payments · dev-accounts: push code, open PRs</span></div>
+<div class="per"><b>Platform &amp; SRE</b><span>ocp-platform-admins · ocp-sre: oc, Argo CD, on-call</span></div>
+<div class="per"><b>Security</b><span>sec-team: scans, policies, audit logs</span></div>
+<div class="per"><b>Auditors</b><span>read-only evidence</span></div>
+<div class="per"><b>Customers</b><span>bank.apps.sno.orvane.internal</span></div></div>
+<div class="box abs net"><span class="k g" style="position:absolute;top:-10px;left:12px;margin:0">Network</span>
+<div style="font:700 12px/1.3 G">VMnet8 NAT · 192.168.163.0/24</div>
+<div style="margin-top:4px"><span class="pill">gateway / VMware DNS .2</span><span class="pill">static .20–.39</span><span class="pill">DHCP .128+ (other labs)</span><span class="pill r">Internet: Red Hat registries, Slack</span></div></div>
+
+<span class="zl" style="left:40px;top:216px">Foundation VMs</span>
+<div class="box abs vm" style="left:40px;top:236px"><h4>bastion<span class="ip">.20</span></h4><div class="os">RHEL 10</div><span class="pill">oc · openshift-install</span><span class="pill">Ansible</span><span class="pill">Mailpit SMTP</span><span class="pill">etcd backup relay</span></div>
+<div class="box abs vm" style="left:40px;top:396px;border-color:#151515"><h4>idm<span class="ip">.21</span></h4><div class="os">RHEL 10 · Red Hat IdM</div><span class="pill d">LDAP / Kerberos</span><span class="pill d">DNS</span><span class="pill d">CA + ACME</span><span class="pill d">NTP</span><div style="font:500 9.5px/1.35 G;color:#555;margin-top:5px">api · api-int · *.apps.sno → .30</div></div>
+<div class="box abs vm" style="left:40px;top:582px"><h4>vault<span class="ip">.22</span></h4><div class="os">RHEL 10 · OpenBao</div><span class="pill">KV v2</span><span class="pill">Kubernetes auth</span><span class="pill">policies per env</span></div>
+<div class="box abs vm" style="left:40px;top:722px;background:#fafafa"><h4>Laptop host<span class="ip">.1</span></h4><div class="os">Windows / Linux · VMware Workstation</div><span class="pill">64 GB RAM</span><span class="pill">1 TB NVMe</span><span class="pill">browser · oc</span></div>
+
+
+<div class="box abs vm" style="left:1110px;top:236px"><h4>git<span class="ip">.23</span></h4><div class="os">RHEL 10 · Gitea</div><span class="pill">banking-app</span><span class="pill">banking-config</span><span class="pill">keystone-platform</span><span class="pill r">protected branches</span></div>
+<div class="box abs vm" style="left:1110px;top:396px"><h4>registry<span class="ip">.24</span></h4><div class="os">Ubuntu 24.04 · Harbor</div><span class="pill">projects · robots</span><span class="pill r">Trivy CVE policy</span><span class="pill">cosign signatures</span></div>
+<div class="box abs vm" style="left:1110px;top:582px"><h4>s3<span class="ip">.25</span></h4><div class="os">RHEL 10 · SeaweedFS S3</div><span class="pill">bucket loki</span><span class="pill">artifacts</span></div>
+<div class="box abs vm" style="left:1110px;top:722px;border-color:#151515"><h4>backup<span class="ip">.26</span></h4><div class="os">RHEL 10 · SeaweedFS S3 vault</div><span class="pill d">bucket velero</span><span class="pill d">bucket etcd</span><span class="pill">no-delete credentials</span><span class="pill">offline copy → laptop disk</span></div>
+
+<div class="abs ocp">
+<div class="top"><div><h3>OpenShift 5 · single node<small>master-0.sno.orvane.internal · 192.168.163.30 · RHCOS 10 · 12 vCPU · 36 GB · LVMS disk</small></h3></div><span class="k r" style="margin:0">Cluster</span></div>
+<div style="margin-top:6px"><span class="pill r">api.sno :6443</span><span class="pill r">*.apps.sno :443</span><span class="pill">Pods 10.128.0.0/14</span><span class="pill">Services 172.30.0.0/16</span><span class="pill">OVN-Kubernetes</span></div>
+<div class="sec"><b>Control plane</b><div class="g" style="grid-template-columns:repeat(6,1fr)">
+<div class="op"><h5>API server</h5><p>audit log on</p></div><div class="op r"><h5>etcd</h5><p>encrypted AES-GCM</p></div><div class="op"><h5>Scheduler</h5><p>+ controller mgr</p></div><div class="op"><h5>OAuth</h5><p>IdM LDAPS · groups</p></div><div class="op"><h5>Router</h5><p>HAProxy · IdM certs</p></div><div class="op"><h5>Operators</h5><p>OLM · Manual approval</p></div></div></div>
+<div class="sec"><b>Platform services (operators, configured from Git)</b><div class="g" style="grid-template-columns:repeat(4,1fr)">
+<div class="op r"><h5>OpenShift GitOps</h5><p>Argo CD · app of apps · sync waves</p></div>
+<div class="op r"><h5>OpenShift Pipelines</h5><p>Tekton · Tekton Chains signing</p></div>
+<div class="op"><h5>cert-manager</h5><p>ACME issuer → IdM CA</p></div>
+<div class="op"><h5>External Secrets</h5><p>ClusterSecretStore → OpenBao</p></div>
+<div class="op r"><h5>Service Mesh 3</h5><p>Istio · mTLS STRICT · Kiali</p></div>
+<div class="op"><h5>LVM Storage</h5><p>block PVs · CSI snapshots</p></div>
+<div class="op"><h5>OADP</h5><p>Velero + Kopia · schedules</p></div>
+<div class="op"><h5>Compliance Operator</h5><p>CIS profile · weekly</p></div>
+<div class="op"><h5>Monitoring</h5><p>platform + user workloads · Alertmanager</p></div>
+<div class="op"><h5>Logging 6</h5><p>Vector → LokiStack · audit logs</p></div>
+<div class="op"><h5>Image policy</h5><p>sigstore ImagePolicy · Harbor only</p></div>
+<div class="op"><h5>Guardrails</h5><p>SCC restricted-v2 · quotas · netpol</p></div></div></div>
+<div class="sec"><b>Tenants · deny-by-default namespaces</b><div class="g" style="grid-template-columns:1fr 1fr 1.6fr">
+<div class="ns"><h5>orvane-dev</h5><p style="font:500 9.5px/1.35 G;color:#666;margin-top:3px">auto-sync from config repo · squads edit</p></div>
+<div class="ns"><h5>orvane-staging</h5><p style="font:500 9.5px/1.35 G;color:#666;margin-top:3px">PR + 1 approval · auto-sync</p></div>
+<div class="ns" style="border-color:#ee0000"><h5>orvane-prod</h5><p style="font:500 9.5px/1.35 G;color:#666;margin-top:3px">PR + 2 approvals · manual sync · hourly backup</p>
+<div class="chain"><span>gateway</span><i>→</i><span>web-portal</span><i>→</i><span>accounts</span><span>payments</span><i>→</i><span>notifications</span><span>postgres</span></div></div></div>
+<div style="margin-top:7px"><span class="pill">orvane-cicd: pipelines + EventListener Route</span><span class="pill">istio-system · orvane-gateway</span><span class="pill">openshift-gitops · openshift-adp · openshift-logging</span></div></div>
+</div>
+
+<svg width="1400" height="985"><defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#151515"/></marker><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#ee0000"/></marker></defs>
+<g fill="none" stroke-width="2">
+<path d="M720,210 C720,224 1300,216 1300,234" stroke="#151515" marker-end="url(#a)"/>
+<path d="M220,210 C220,224 520,220 520,234" stroke="#ee0000" marker-end="url(#ar)"/>
+<path d="M1108,296 L1042,296" stroke="#151515" marker-end="url(#a)"/><path d="M1042,320 L1108,320" stroke="#151515" marker-end="url(#a)"/>
+<path d="M1042,454 L1108,454" stroke="#151515" marker-end="url(#a)"/><path d="M1108,478 L1042,478" stroke="#151515" marker-end="url(#a)"/>
+<path d="M1042,640 L1108,640" stroke="#151515" marker-end="url(#a)"/>
+<path d="M1042,790 L1108,790" stroke="#151515" marker-end="url(#a)"/>
+<path d="M358,300 L292,300" stroke="#151515" marker-end="url(#a)"/><path d="M292,276 L358,276" stroke="#151515" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M358,466 L292,466" stroke="#151515" marker-end="url(#a)"/>
+<path d="M358,640 L292,640" stroke="#151515" marker-end="url(#a)"/>
+
+<path d="M290,330 C330,330 1080,1000 1180,868" stroke="#a1a1aa" stroke-dasharray="5 4" marker-end="url(#a)" opacity="0"/>
+</g></svg>
+<div class="bs" style="left:960px;top:205px"><span class="b">1</span><span class="b">8</span></div>
+<div class="bs" style="left:330px;top:210px"><span class="b">9</span></div>
+<div class="bs" style="left:1050px;top:262px"><span class="b">2</span><span class="b">5</span><span class="b">6</span></div>
+<div class="bs" style="left:1050px;top:420px"><span class="b">3</span><span class="b">4</span><span class="b">7</span></div>
+<div class="bs" style="left:1062px;top:606px"><span class="b">12</span></div>
+<div class="bs" style="left:1050px;top:756px"><span class="b">13</span><span class="b">14</span></div>
+<div class="bs" style="left:296px;top:242px"><span class="b k">0</span><span class="b">11</span><span class="b">14</span></div>
+<div class="bs" style="left:296px;top:432px"><span class="b">10</span><span class="b">16</span></div>
+<div class="bs" style="left:308px;top:606px"><span class="b">15</span></div>
+
+<div class="abs leg">
+<div><span class="b k">0</span>Install from bastion (agent ISO)</div>
+<div><span class="b">1</span>Push code to Gitea</div>
+<div><span class="b">2</span>Webhook starts Tekton</div>
+<div><span class="b">3</span>Build, test, CVE scan</div>
+<div><span class="b">4</span>Push + sign image (Chains)</div>
+<div><span class="b">5</span>Pipeline updates dev digest</div>
+<div><span class="b">6</span>Argo CD syncs from Git</div>
+<div><span class="b">7</span>Node pulls, verifies signature</div>
+<div><span class="b">8</span>Promote by pull request</div>
+<div><span class="b">9</span>Customers → Route → mesh</div>
+<div><span class="b">10</span>Login: OAuth → IdM LDAPS</div>
+<div><span class="b">11</span>Alerts → Slack + Mailpit</div>
+<div><span class="b">12</span>Logs: Vector → Loki → S3</div>
+<div><span class="b">13</span>OADP backups → vault</div>
+<div><span class="b">14</span>etcd backup → bastion → vault</div>
+<div><span class="b">15</span>Secrets: ESO ← OpenBao</div><div><span class="b">16</span>Certificates: cert-manager → IdM ACME</div>
+</div>
+</div></body></html>

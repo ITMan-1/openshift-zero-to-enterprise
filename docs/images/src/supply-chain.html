@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="common.css"><style>
+.st .num{font-size:22px}
+.lanes{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.lane{border-radius:14px}
+.lane h4{display:flex;justify-content:space-between}
+</style></head><body><div class="cv">
+<div class="hdr"><div class="eb">Software supply chain · chapter 11</div><div class="t">From a commit to a signed, scanned, promoted release<small>Code and config live in separate repositories. The pipeline may change dev; only reviewed pull requests change staging and prod. Images move by digest, never by tag.</small></div></div>
+<div class="flow">
+<div class="box st"><div class="num">1</div><span class="where">Gitea</span><h4>Commit</h4><ul><li>banking-app</li><li>webhook → EventListener</li></ul></div><div class="cn">→</div>
+<div class="box st"><div class="num">2</div><span class="where d">Tekton</span><h4>Test</h4><ul><li>pytest · ruff</li><li>gitleaks</li></ul></div><div class="cn">→</div>
+<div class="box st"><div class="num">3</div><span class="where d">Tekton</span><h4>Build</h4><ul><li>Buildah rootless</li><li>UBI base image</li></ul></div><div class="cn">→</div>
+<div class="box st hl"><div class="num">4</div><span class="where d">Trivy</span><h4>Scan gate</h4><ul><li>critical + fix → fail</li><li>SBOM</li></ul></div><div class="cn">→</div>
+<div class="box st"><div class="num">5</div><span class="where">Harbor</span><h4>Push</h4><ul><li>orvane/&lt;service&gt;</li><li>robot account</li></ul></div><div class="cn">→</div>
+<div class="box st hl"><div class="num">6</div><span class="where d">Chains</span><h4>Sign</h4><ul><li>cosign key (OpenBao)</li><li>SLSA attestation</li></ul></div><div class="cn">→</div>
+<div class="box st"><div class="num">7</div><span class="where">Gitea</span><h4>Update dev</h4><ul><li>banking-config</li><li>envs/dev digest</li></ul></div><div class="cn">→</div>
+<div class="box st"><div class="num">8</div><span class="where d">Argo CD</span><h4>Sync + verify</h4><ul><li>ImagePolicy</li><li>smoke test</li></ul></div>
+</div>
+<div class="lanes">
+<div class="box lane"><h4>orvane-dev <span class="where">auto</span></h4><p>Pipeline commits the digest · Argo CD auto-sync with self-heal · squads have edit</p></div>
+<div class="box lane"><h4>orvane-staging <span class="where">PR · 1 approval</span></h4><p>Same digest promoted by pull request · auto-sync · canary 90/10 for payments</p></div>
+<div class="box lane" style="border-color:#ee0000"><h4>orvane-prod <span class="where d">PR · 2 approvals · manual sync</span></h4><p>SRE approval required · sync triggered by SRE · OADP hourly · rollback = revert the PR</p></div>
+</div>
+<div class="foot">Admission: sigstore ImagePolicy (only the pipeline key) · Harbor "prevent vulnerable images" · SCC restricted-v2 · registries allow-list</div>
+</div></body></html>

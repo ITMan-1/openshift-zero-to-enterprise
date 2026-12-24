@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="common.css"><style>
+.m{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:16px}
+.m div{border:1px solid #e4e4e7;background:#fff;border-radius:9px;padding:7px 8px;font:500 10px/1.35 G;color:#555}
+.m div b{display:block;font:700 10.5px/1.2 M;color:#c40000;margin-bottom:3px}
+</style></head><body><div class="cv">
+<div class="hdr"><div class="eb">Identity and access · chapter 9</div><div class="t">One person, one account, permissions from groups only<small>IdM is the source of truth. OpenShift, Gitea, Harbor and OpenBao all authenticate against it. RBAC is declared in Git and bound to groups, never to users.</small></div></div>
+<div class="flow">
+<div class="box st hl"><div class="num">1</div><span class="where d">idm .21</span><h4>Users and groups</h4><ul><li>realm ORVANE.INTERNAL</li><li>ocp-* · dev-* · sec-team · auditors</li><li>HBAC for SSH to VMs</li></ul></div><div class="cn">→</div>
+<div class="box st"><div class="num">2</div><span class="where">LDAPS 636</span><h4>OAuth login</h4><ul><li>LDAP identity provider</li><li>bind: svc-ocp-bind (read-only)</li><li>IdM CA trusted</li></ul></div><div class="cn">→</div>
+<div class="box st"><div class="num">3</div><span class="where">CronJob 30 min</span><h4>Group sync</h4><ul><li>oc adm groups sync</li><li>whitelist of groups</li><li>prune removed members</li></ul></div><div class="cn">→</div>
+<div class="box st"><div class="num">4</div><span class="where d">Git → Argo CD</span><h4>RBAC</h4><ul><li>RoleBindings per namespace</li><li>ClusterRoleBindings for admins</li><li>no user subjects</li></ul></div><div class="cn">→</div>
+<div class="box st hl"><div class="num">5</div><span class="where">Evidence</span><h4>Audit</h4><ul><li>API audit log → Loki 30 d</li><li>kubeadmin removed</li><li>break-glass use → alert</li></ul></div>
+</div>
+<div class="m">
+<div><b>ocp-platform-admins</b>cluster-admin · Argo CD admin</div>
+<div><b>ocp-sre</b>cluster-reader · admin dev/staging · edit prod</div>
+<div><b>sec-team</b>cluster-reader · compliance results · Harbor security</div>
+<div><b>dev-payments</b>edit orvane-dev · view staging/prod</div>
+<div><b>dev-accounts</b>edit orvane-dev · view staging/prod</div>
+<div><b>auditors</b>read-only everywhere · no Secrets</div>
+</div></div></body></html>

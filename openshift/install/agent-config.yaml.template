@@ -1,0 +1,41 @@
+# Episode E09 · Agent-based Installer, single node with a static IP
+apiVersion: v1beta1
+kind: AgentConfig
+metadata:
+  name: sno
+rendezvousIP: 192.168.163.30
+additionalNTPSources:
+  - idm.orvane.internal
+hosts:
+  - hostname: master-0.sno.orvane.internal
+    role: master
+    rootDeviceHints:
+      deviceName: /dev/sda          # 150 GB OS disk; /dev/sdb is left for LVM Storage
+    interfaces:                       # NIC name: ens33 on VMware Workstation (e1000e); check it on the agent console
+      - name: ens33
+        macAddress: "<MAC_OF_THE_SNO_VM_NIC>"
+    networkConfig:
+      interfaces:
+        - name: ens33
+          type: ethernet
+          state: up
+          mac-address: "<MAC_OF_THE_SNO_VM_NIC>"
+          ipv4:
+            enabled: true
+            dhcp: false
+            address:
+              - ip: 192.168.163.30
+                prefix-length: 24
+          ipv6:
+            enabled: false
+      dns-resolver:
+        config:
+          server:
+            - 192.168.163.21
+          search:
+            - orvane.internal
+      routes:
+        config:
+          - destination: 0.0.0.0/0
+            next-hop-address: 192.168.163.2
+            next-hop-interface: ens33

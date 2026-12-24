@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="common.css"><style>
+.cols{position:relative;display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+.zone{border:1.5px dashed #fecaca;border-radius:18px;padding:14px;background:rgba(255,247,247,.6)}
+.zone.g{border-color:#d4d4d8;background:#fafafa}
+.zh{font:600 10px/1 M;letter-spacing:.12em;text-transform:uppercase;color:#c40000;margin-bottom:10px;display:flex;justify-content:space-between}
+.zone.g .zh{color:#52525b}
+.vms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.vm{border:1.5px solid #e4e4e7;background:#fff;border-radius:12px;padding:8px 10px}
+.vm b{display:block;font:700 12px/1.2 G}.vm .ip{display:block;margin:3px 0 4px}.vm span.s{font:500 9.5px/1.35 G;color:#666}
+.vm.r{border-color:#ee0000}.vm.d{border-color:#151515}
+.bus{margin:12px 0;height:8px;border-radius:8px;background:linear-gradient(90deg,#ee0000,#151515)}
+.row{display:flex;gap:8px;margin-top:8px}.row .vm{flex:1}
+.tz{border:1px solid #e4e4e7;background:#fff;border-radius:10px;padding:8px 10px;margin-bottom:7px}
+.tz b{font:700 11.5px/1.2 G}.tz p{font:500 10px/1.35 G;color:#666;margin-top:2px}
+.tz .c{float:right;font:600 9.5px/1 M;color:#c40000}
+</style></head><body><div class="cv" style="width:1400px">
+<div class="hdr" style="position:relative;margin-bottom:16px"><div class="eb">Network and IP plan</div><div class="t">One lab network today, the bank's segmented network tomorrow<small>Static addresses .20–.39 outside the VMware DHCP pool · authoritative DNS on IdM · Pod and Service networks are overlays inside OpenShift, never VMware networks</small></div></div>
+<div class="cols">
+<div class="zone"><div class="zh"><span>Lab · VMnet8 NAT · 192.168.163.0/24</span><span>gateway + VMware DNS .2 · laptop .1</span></div>
+<div class="vms">
+<div class="vm"><b>bastion</b><span class="ip">.20</span><span class="s">RHEL 10 · 2 vCPU · 2 GB</span></div>
+<div class="vm d"><b>idm</b><span class="ip">.21</span><span class="s">RHEL 10 · 2 vCPU · 3 GB</span></div>
+<div class="vm"><b>vault</b><span class="ip">.22</span><span class="s">RHEL 10 · 1 vCPU · 1 GB</span></div>
+<div class="vm"><b>git</b><span class="ip">.23</span><span class="s">RHEL 10 · 2 vCPU · 2 GB</span></div>
+<div class="vm"><b>registry</b><span class="ip">.24</span><span class="s">Ubuntu 24.04 · 2 vCPU · 4 GB</span></div>
+<div class="vm"><b>s3</b><span class="ip">.25</span><span class="s">RHEL 10 · 2 vCPU · 2 GB</span></div>
+<div class="vm d"><b>backup</b><span class="ip">.26</span><span class="s">RHEL 10 · 2 vCPU · 2 GB</span></div>
+<div class="vm r"><b>master-0.sno</b><span class="ip">.30</span><span class="s">RHCOS 10 · 12 vCPU · 36 GB</span></div>
+</div>
+<div class="bus"></div>
+<div class="row">
+<div class="vm"><b>DNS for the cluster</b><span class="s">api.sno · api-int.sno · *.apps.sno → .30</span></div>
+<div class="vm"><b>Overlays (OVN-Kubernetes)</b><span class="s">Pods 10.128.0.0/14 · Services 172.30.0.0/16 · join 100.64.0.0/16</span></div>
+<div class="vm"><b>Other labs</b><span class="s">DHCP .128–.254 · k8s lab .128–.131</span></div>
+</div>
+<div class="row">
+<div class="vm"><b>Total</b><span class="s">25 vCPU (over-committed) · 52 GB RAM · ~1 TB thin disks · host keeps 12 GB</span></div>
+<div class="vm"><b>Internet via NAT</b><span class="s">Red Hat registries, operator catalogues, Slack webhook</span></div>
+</div></div>
+<div class="zone g"><div class="zh"><span>Production target · Orvane Bank</span><span>2 sites</span></div>
+<div class="tz"><span class="c">VLAN 10</span><b>Management</b><p>bastions, IdM, IPMI/BMC, jump hosts · MFA</p></div>
+<div class="tz"><span class="c">VLAN 20</span><b>Cluster</b><p>3 control plane + workers per site, API VIP, ingress VIP</p></div>
+<div class="tz"><span class="c">VLAN 30</span><b>Storage</b><p>ODF / SAN replication, jumbo frames</p></div>
+<div class="tz"><span class="c">VLAN 40</span><b>Backup</b><p>immutable vault, air-gapped copy, no inbound from prod</p></div>
+<div class="tz"><span class="c">DMZ</span><b>Edge</b><p>WAF + load balancers in front of the ingress VIPs</p></div>
+<div class="tz"><span class="c">FW</span><b>Firewalls between every zone</b><p>default deny, flows from the port matrix only</p></div>
+</div></div></div></body></html>
