@@ -21,8 +21,8 @@
 
 | | |
 |---|---|
-| 📘 **Specification (cahier des charges)** | [PDF, 42 pages](docs/pdf/KEYSTONE_Platform_Specification.pdf) · [Markdown chapters](docs/specification/) |
-| 🧭 **Requirements** | 50+ requirements with IDs, priorities and acceptance tests ([chapter 6](docs/specification/02-requirements.md)) |
+| 📘 **Specification (cahier des charges)** | [PDF, 50 pages](docs/pdf/KEYSTONE_Platform_Specification.pdf) · [Markdown chapters](docs/specification/) |
+| 🧭 **Requirements** | 47 requirements with IDs, priorities, audit findings and acceptance tests ([chapter 6](docs/specification/02-requirements.md)) |
 | 🏛️ **Decisions** | [11 architecture decision records](docs/adr/) |
 | 🎬 **Video series** | [30 episodes in 6 seasons](docs/episodes/README.md) |
 | ✅ **Proof** | [16 acceptance tests](tests/acceptance/README.md) |

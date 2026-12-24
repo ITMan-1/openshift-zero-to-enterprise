@@ -1,18 +1,18 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="common.css"><style>
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="compat.css"><style>
 .cols{position:relative;display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
-.zone{border:1.5px dashed #fecaca;border-radius:18px;padding:14px;background:rgba(255,247,247,.6)}
+.zone{border:1.5px dashed #e7e5e4;border-radius:18px;padding:14px;background:rgba(250,250,249,.9)}
 .zone.g{border-color:#d4d4d8;background:#fafafa}
-.zh{font:600 10px/1 M;letter-spacing:.12em;text-transform:uppercase;color:#c40000;margin-bottom:10px;display:flex;justify-content:space-between}
+.zh{font:600 10px/1 RHM;letter-spacing:.12em;text-transform:uppercase;color:#c40000;margin-bottom:10px;display:flex;justify-content:space-between}
 .zone.g .zh{color:#52525b}
 .vms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .vm{border:1.5px solid #e4e4e7;background:#fff;border-radius:12px;padding:8px 10px}
-.vm b{display:block;font:700 12px/1.2 G}.vm .ip{display:block;margin:3px 0 4px}.vm span.s{font:500 9.5px/1.35 G;color:#666}
+.vm b{display:block;font:700 12px/1.2 RHD}.vm .ip{display:block;margin:3px 0 4px}.vm span.s{font:500 9.5px/1.35 RHD;color:#666}
 .vm.r{border-color:#ee0000}.vm.d{border-color:#151515}
 .bus{margin:12px 0;height:8px;border-radius:8px;background:linear-gradient(90deg,#ee0000,#151515)}
 .row{display:flex;gap:8px;margin-top:8px}.row .vm{flex:1}
 .tz{border:1px solid #e4e4e7;background:#fff;border-radius:10px;padding:8px 10px;margin-bottom:7px}
-.tz b{font:700 11.5px/1.2 G}.tz p{font:500 10px/1.35 G;color:#666;margin-top:2px}
-.tz .c{float:right;font:600 9.5px/1 M;color:#c40000}
+.tz b{font:700 11.5px/1.2 RHD}.tz p{font:500 10px/1.35 RHD;color:#666;margin-top:2px}
+.tz .c{float:right;font:600 9.5px/1 RHM;color:#c40000}
 </style></head><body><div class="cv" style="width:1400px">
 <div class="hdr" style="position:relative;margin-bottom:16px"><div class="eb">Network and IP plan</div><div class="t">One lab network today, the bank's segmented network tomorrow<small>Static addresses .20–.39 outside the VMware DHCP pool · authoritative DNS on IdM · Pod and Service networks are overlays inside OpenShift, never VMware networks</small></div></div>
 <div class="cols">
