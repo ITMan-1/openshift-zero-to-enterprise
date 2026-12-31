@@ -4,23 +4,38 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: yamllint
         run: |
-          pip install --quiet yamllint
+          pip install --quiet "yamllint==1.38.0"
           yamllint -s .
 
       - name: shellcheck
-        run: shellcheck -S warning $(git ls-files '*.sh')
+        run: git ls-files -z '*.sh' | xargs -0 shellcheck -S warning
+
+      - name: Specification traceability (finding, requirement, test, episode)
+        run: python3 tools/check-traceability.py
+
+      - name: Documentation links
+        run: python3 tools/check-links.py
 
       - name: no secrets (gitleaks)
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

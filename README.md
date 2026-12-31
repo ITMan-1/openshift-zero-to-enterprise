@@ -26,6 +26,7 @@
 | 🏛️ **Decisions** | [11 architecture decision records](docs/adr/) |
 | 🎬 **Video series** | [30 episodes in 6 seasons](docs/episodes/README.md) |
 | ✅ **Proof** | [16 acceptance tests](tests/acceptance/README.md) |
+| 🔗 **Traceability** | Finding → requirement → acceptance test → episode, cross-checked on every push by [`tools/check-traceability.py`](tools/check-traceability.py) |
 
 ## Target architecture
 
@@ -72,6 +73,7 @@ gitops/        bootstrap · clusters/sno · platform · tenants
 pipelines/     Tekton tasks, pipelines, triggers
 apps/          Orvane Online Banking (4 services)
 tests/         acceptance tests AT-01 … AT-16
+tools/         checks run by CI: traceability of the specification, documentation links
 ```
 
 Folders fill up episode by episode; each README says which episode builds it.
